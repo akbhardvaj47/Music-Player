@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Music Player</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="bg-dark text-white d-flex flex-column justify-content-center align-items-center vh-100">
+  <div class="music-player p-4 text-center position-relative"
+    style="width: 100%; max-width: 400px;">
+    <!-- Playlist Toggle Button -->
+    <div class="d-flex justify-content-end mb-2">
+      <i class="bi bi-music-note-list fs-4 text-white" id="togglePlaylist" role="button" title="Show Song List"></i>
+    </div>
+
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+    <!-- Album Art -->
+    <img src="" class="album-art img-fluid rounded-circle mb-3 shadow" id="img" alt="Album Art"
+      style="height: 250px; width: 250px; object-fit: cover;">
+
+    <!-- Audio -->
+    <audio src="audio/Tum_hi_ho_airijit_singh.mp3" id="audio"></audio>
+
+    <!-- Song Info -->
+    <h5 class="song-title fw-bold mb-1" id="title">Loading...</h5>
+    <p class="song-artist text-light small mb-4">Artist Name</p>
+
+    <!-- Controls -->
+    <div class="controls d-flex justify-content-center align-items-center gap-4 mb-3">
+      <i class="bi bi-skip-backward-fill fs-2 btn-skip text-white" id="prev" role="button"></i>
+
+      <div class="btn-play bg-white text-dark rounded-circle d-flex justify-content-center align-items-center"
+        style="width: 60px; height: 60px;" role="button">
+        <i class="bi bi-play-fill fs-2" id="playPauseIcon"></i>
+      </div>
+
+      <i class="bi bi-skip-forward-fill fs-2 btn-skip text-white" id="next" role="button"></i>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress mb-3" id="progressContainer" style="height: 6px;">
+  <div class="progress-bar bg-info" id="progressBar" role="progressbar" style="width: 0%;"></div>
+</div>
+
+    <!-- Volume Control -->
+    <div class="d-flex align-items-center gap-2">
+      <i class="bi bi-volume-up-fill"></i>
+      <input type="range" class="form-range volume-slider" min="0" max="100" id="volume" />
+    </div>
+  </div>
+
+
+  <!-- Song List Container -->
+  <div class="position-absolute d-none playlist-container z-1 flex-column  gap-2 rounded-4">
+    <div class="d-flex justify-content-between align-items-center px-2 py-0 position-sticky top-0 w-100 z-1" style="background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);  ">
+      <h5 class="text-center m-0 p-0">Song List</h5>
+      <div class="close-btn fs-1" style="cursor: pointer;"> <i class="bi bi-x"></i> </div>
+    </div>
+    <ul id="playlist" class="mt-1 m-0 px-3">
+
+    </ul>
+  </div>
+
+  <script src="js/app.js"></script>
+
+</body>
+
+</html>
