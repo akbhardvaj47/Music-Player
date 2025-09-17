@@ -11,8 +11,7 @@
 </head>
 
 <body class="bg-dark text-white d-flex flex-column justify-content-center align-items-center vh-100">
-  <div class="music-player p-4 text-center position-relative"
-    style="width: 100%; max-width: 400px;">
+  <div class="music-player p-4 text-center position-relative" style="width: 100%; max-width: 300px;height: 400px;">
     <!-- Playlist Toggle Button -->
     <div class="d-flex justify-content-end mb-2">
       <i class="bi bi-music-note-list fs-4 text-white" id="togglePlaylist" role="button" title="Show Song List"></i>
@@ -22,10 +21,12 @@
     <div class="blob blob2"></div>
     <!-- Album Art -->
     <img src="" class="album-art img-fluid rounded-circle mb-3 shadow" id="img" alt="Album Art"
-      style="height: 250px; width: 250px; object-fit: cover;">
+      style="height: 120px; width: 120px; object-fit: cover;">
 
     <!-- Audio -->
-    <audio src="audio/Tum_hi_ho_airijit_singh.mp3" id="audio"></audio>
+    <audio id="audio">
+      <source src="./audio/Tum_hi_ho_airijit_singh.mp3" type="audio/mpeg">
+    </audio>
 
     <!-- Song Info -->
     <h5 class="song-title fw-bold mb-1" id="title">Loading...</h5>
@@ -44,21 +45,22 @@
     </div>
 
     <!-- Progress Bar -->
-    <div class="progress mb-3" id="progressContainer" style="height: 6px;">
-  <div class="progress-bar bg-info" id="progressBar" role="progressbar" style="width: 0%;"></div>
-</div>
+    <div class="progress mb-2" id="progressContainer" style="height: 6px;">
+      <div class="progress-bar bg-info" id="progressBar" role="progressbar" style="width: 0%;"></div>
+    </div>
 
     <!-- Volume Control -->
     <div class="d-flex align-items-center gap-2">
       <i class="bi bi-volume-up-fill"></i>
-      <input type="range" class="form-range volume-slider" min="0" max="100" id="volume" />
+      <input type="range" class="form-range volume-slider" value="30" min="0" max="100" id="volume" />
     </div>
   </div>
 
 
   <!-- Song List Container -->
   <div class="position-absolute d-none playlist-container z-1 flex-column  gap-2 rounded-4">
-    <div class="d-flex justify-content-between align-items-center px-2 py-0 position-sticky top-0 w-100 z-1" style="background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);  ">
+    <div class="d-flex justify-content-between align-items-center px-2 py-0 position-sticky top-0 w-100 z-1"
+      style="background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);  ">
       <h5 class="text-center m-0 p-0">Song List</h5>
       <div class="close-btn fs-1" style="cursor: pointer;"> <i class="bi bi-x"></i> </div>
     </div>

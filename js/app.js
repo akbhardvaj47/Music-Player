@@ -59,9 +59,12 @@ const playPause = () => {
     if (audio.paused) {
         audio.play();
         btn_play.innerHTML = `<i class="bi bi-pause-fill"></i>`;
+        document.querySelector('#img').classList.add('spin-img')
     } else {
         audio.pause();
         btn_play.innerHTML = `<i class="bi bi-play-fill"></i>`;
+        document.querySelector('#img').classList.remove('spin-img')
+
     }
 };
 
@@ -85,6 +88,7 @@ const prevSong = () => {
 document.querySelector('.volume-slider').addEventListener('input', (e) => {
     audio.volume = e.target.value / 100;
 });
+
 const progressBar = document.getElementById('progressBar');
 audio.addEventListener('timeupdate', () => {
     const duration = audio.duration;
